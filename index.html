@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090b10" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Formula Sprint</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="Гоночная игра Formula Sprint"></canvas>
+
+    <section id="start-screen" class="overlay visible">
+      <div class="panel">
+        <p class="eyebrow">МОБИЛЬНАЯ ГОНКА</p>
+        <h1>FORMULA<br><span>SPRINT</span></h1>
+        <p class="subtitle">Вид сверху · 3 круга · 5 соперников</p>
+        <button id="start-button" class="primary">СТАРТ</button>
+        <div class="instructions">
+          <span>◀ ▶ — поворот</span>
+          <span>▲ — газ</span>
+          <span>▼ — тормоз</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="finish-screen" class="overlay">
+      <div class="panel compact">
+        <p class="eyebrow">ФИНИШ</p>
+        <h2 id="finish-title">ПОБЕДА!</h2>
+        <p id="finish-stats"></p>
+        <button id="restart-button" class="primary">ЕЩЁ ЗАЕЗД</button>
+      </div>
+    </section>
+
+    <div id="hud" class="hud hidden">
+      <div class="hud-card"><small>ПОЗИЦИЯ</small><b id="position">1 / 6</b></div>
+      <div class="hud-card center"><small>СКОРОСТЬ</small><b><span id="speed">0</span> <i>км/ч</i></b></div>
+      <div class="hud-card right"><small>КРУГ</small><b id="lap">1 / 3</b></div>
+    </div>
+
+    <div id="countdown" class="countdown"></div>
+
+    <div id="controls" class="controls hidden" aria-label="Сенсорное управление">
+      <div class="steering">
+        <button class="control-button" data-control="left" aria-label="Повернуть налево">◀</button>
+        <button class="control-button" data-control="right" aria-label="Повернуть направо">▶</button>
+      </div>
+      <div class="pedals">
+        <button class="control-button brake" data-control="brake" aria-label="Тормоз">▼</button>
+        <button class="control-button throttle" data-control="throttle" aria-label="Газ">▲</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

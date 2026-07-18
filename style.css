@@ -1,0 +1,58 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #090b10; touch-action: none; }
+button { font: inherit; color: inherit; }
+
+#game-shell { position: relative; width: 100%; height: 100%; overflow: hidden; background: #102019; }
+#game { display: block; width: 100%; height: 100%; }
+
+.overlay {
+  position: absolute; inset: 0; z-index: 20; display: grid; place-items: center;
+  padding: calc(24px + var(--safe-top)) 24px calc(24px + var(--safe-bottom));
+  background: radial-gradient(circle at 50% 35%, rgba(38,45,62,.56), rgba(4,6,10,.92));
+  opacity: 0; pointer-events: none; transition: opacity .25s ease;
+}
+.overlay.visible { opacity: 1; pointer-events: auto; }
+.panel { width: min(88vw, 390px); text-align: center; padding: 32px 24px; border: 1px solid rgba(255,255,255,.12); border-radius: 24px; background: rgba(11,14,21,.82); box-shadow: 0 28px 70px rgba(0,0,0,.45); backdrop-filter: blur(18px); }
+.panel.compact { padding-block: 28px; }
+.eyebrow { margin: 0 0 12px; color: #ff4b48; font-weight: 900; letter-spacing: .28em; font-size: 12px; }
+h1 { margin: 0; font-size: clamp(48px, 16vw, 76px); line-height: .82; letter-spacing: -.07em; font-style: italic; }
+h1 span { color: #ff4b48; }
+h2 { margin: 4px 0 10px; font-size: 42px; font-style: italic; }
+.subtitle, #finish-stats { color: rgba(255,255,255,.7); margin: 20px 0 24px; }
+.primary { width: 100%; min-height: 58px; border: 0; border-radius: 16px; background: linear-gradient(135deg, #ff3434, #ff6a42); font-size: 19px; font-weight: 950; letter-spacing: .08em; box-shadow: 0 12px 32px rgba(255,52,52,.28); }
+.primary:active { transform: translateY(2px) scale(.99); }
+.instructions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; color: rgba(255,255,255,.48); font-size: 12px; }
+
+.hud { position: absolute; z-index: 8; top: calc(12px + var(--safe-top)); left: 12px; right: 12px; display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; pointer-events: none; }
+.hud-card { padding: 9px 11px; border-radius: 13px; background: rgba(7,9,14,.72); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(12px); }
+.hud-card.center { text-align: center; }
+.hud-card.right { text-align: right; }
+.hud-card small { display: block; margin-bottom: 2px; color: rgba(255,255,255,.46); font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.hud-card b { font-size: 17px; }
+.hud-card i { color: rgba(255,255,255,.5); font-size: 10px; font-style: normal; }
+.hidden { display: none !important; }
+
+.countdown { position: absolute; z-index: 15; inset: 0; display: grid; place-items: center; pointer-events: none; font-size: min(30vw, 160px); font-weight: 1000; font-style: italic; text-shadow: 0 12px 35px #000; }
+
+.controls { position: absolute; z-index: 10; left: 0; right: 0; bottom: calc(16px + var(--safe-bottom)); display: flex; justify-content: space-between; align-items: flex-end; padding: 0 18px; pointer-events: none; }
+.steering, .pedals { display: flex; gap: 12px; pointer-events: auto; }
+.pedals { align-items: flex-end; }
+.control-button { width: clamp(62px, 18vw, 82px); height: clamp(62px, 18vw, 82px); border-radius: 50%; border: 1px solid rgba(255,255,255,.16); background: rgba(10,13,19,.62); box-shadow: inset 0 0 0 2px rgba(255,255,255,.035), 0 12px 28px rgba(0,0,0,.25); backdrop-filter: blur(12px); font-size: 25px; font-weight: 950; user-select: none; }
+.control-button.throttle { width: clamp(70px, 20vw, 92px); height: clamp(70px, 20vw, 92px); background: rgba(226,47,42,.7); }
+.control-button.brake { width: clamp(58px, 16vw, 72px); height: clamp(58px, 16vw, 72px); }
+.control-button.active { transform: scale(.93); background: rgba(255,255,255,.24); }
+.control-button.throttle.active { background: rgba(255,74,66,.95); }
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .hud { left: 50%; right: auto; width: min(500px, 55vw); transform: translateX(-50%); }
+  .controls { padding-inline: 28px; }
+  .control-button { width: 64px; height: 64px; }
+  .control-button.throttle { width: 76px; height: 76px; }
+}
